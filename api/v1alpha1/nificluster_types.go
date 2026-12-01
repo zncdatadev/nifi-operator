@@ -107,7 +107,3 @@ type NifiClusterList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []NifiCluster `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&NifiCluster{}, &NifiClusterList{})
-}
