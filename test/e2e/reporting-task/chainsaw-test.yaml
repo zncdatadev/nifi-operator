@@ -20,6 +20,30 @@ spec:
         - assert:
             timeout: 10m
             file: nifi-assert.yaml
+        - script:
+            env:
+              - name: NAMESPACE
+                value: ($namespace)
+              - name: PRODUCT_VERSION
+                value: ($nifi_version)
+            content: |
+              set -eu
+              # Both Kustomize and Helm label the operator Deployment.
+              operator=$(kubectl get deployments -A -l app.kubernetes.io/name=nifi-operator \
+                -o jsonpath='{.items[*].spec.template.spec.containers[0].image}')
+              case "$operator" in
+                ""|*" "*) echo "Expected one NiFi operator, got $operator" >&2; exit 1 ;;
+              esac
+              tag=${operator##*:}
+              test -n "$tag"
+              expected="quay.io/zncdatadev/nifi:${PRODUCT_VERSION}-kubedoop${tag}"
+              node=$(kubectl -n "$NAMESPACE" get sts reporting-task-nifi-node-default \
+                -o jsonpath='{.spec.template.spec.containers[?(@.name=="node")].image}')
+              prepare=$(kubectl -n "$NAMESPACE" get sts reporting-task-nifi-node-default \
+                -o jsonpath='{.spec.template.spec.initContainers[?(@.name=="prepare")].image}')
+              echo "Expected $expected, got node=$node prepare=$prepare"
+              test "$node" = "$expected"
+              test "$prepare" = "$expected"
       cleanup:
         - sleep:
             duration: 30s

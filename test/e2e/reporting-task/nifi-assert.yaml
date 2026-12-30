@@ -28,15 +28,6 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: reporting-task-nifi-node-default
-spec:
-  template:
-    spec:
-      containers:
-        - name: node
-          image: (join('', ['quay.io/zncdatadev/nifi:', ($nifi_version), '-kubedoop', ($values.kubedoop_version)]))
-      initContainers:
-        - name: prepare
-          image: (join('', ['quay.io/zncdatadev/nifi:', ($nifi_version), '-kubedoop', ($values.kubedoop_version)]))
 status:
   readyReplicas: 1
   replicas: 1
