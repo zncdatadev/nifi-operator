@@ -38,7 +38,7 @@ import (
 	nifiv1alpha1 "github.com/zncdatadev/nifi-operator/api/v1alpha1"
 	"github.com/zncdatadev/nifi-operator/internal/product"
 	"github.com/zncdatadev/nifi-operator/internal/security"
-	"github.com/zncdatadev/nifi-operator/internal/version"
+	"github.com/zncdatadev/nifi-operator/internal/util/version"
 	opsecurity "github.com/zncdatadev/operator-go/pkg/security"
 )
 

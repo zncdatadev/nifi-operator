@@ -45,7 +45,7 @@ import (
 	nifiv1alpha1 "github.com/zncdatadev/nifi-operator/api/v1alpha1"
 	"github.com/zncdatadev/nifi-operator/internal/controller"
 	"github.com/zncdatadev/nifi-operator/internal/extensions"
-	"github.com/zncdatadev/nifi-operator/internal/version"
+	"github.com/zncdatadev/nifi-operator/internal/util/version"
 	// +kubebuilder:scaffold:imports
 )
 
